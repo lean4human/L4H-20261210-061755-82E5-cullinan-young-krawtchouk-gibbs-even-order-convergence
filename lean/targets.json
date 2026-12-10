@@ -24,6 +24,30 @@
           "value": "肯定的答案将确立中心化克拉夫丘克符号函数逼近的 Gibbs 超调极限，并使这个离散正交多项式族的超调常数有严格定义。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=2 the interpolant is x and its derivative has no zero. At every admitted N≥4, Rolle’s theorem between nodes one and two guarantees an interior derivative zero and the least positive root lies in the centered interval.",
+        "correspondence": {
+          "conclusion": "The conjunction asserts existence of the selected critical-point sequence, a common real upper bound and a finite real limit of the heights. Each clause corresponds to the question or its supporting definition.",
+          "correspondence": "For each admitted even size the Lagrange denominator is nonzero, the sign branch agrees with the real sign and the interpolant equals the source F_N. The unique least positive root and corresponding value give the same sequence in the two formulations.",
+          "definitions": "Equation (5), Proposition 6 and the p. 6 Lagrange formula identify F_N with the real sign interpolant. The source defines θ_N as the smallest positive critical point. Lean defines the actual polynomial, least real derivative root and evaluation.",
+          "hypotheses": "The sole size restriction is even N≥4. The exact reindexing N=2*(k+2) covers that domain. Centered nodes and the sign convention are fixed in the polynomial definition.",
+          "reviewer": "site-review-Ysk4vZl1b-7zHvBBjtRqH_vMYxPLA_t7rtDwsUmRGsU",
+          "scope": "The review covers arXiv:2603.05408v1, §§1.2–1.4, equation (5), Proposition 6, the p. 6 interpolation formula and §5. The exact limit value and Remark 8 leading coefficient have distinct coordinates.",
+          "source_statement": "The assertion of overshoot boundedness and the discussion of a finite limit occur together in §§1.3–1.4, printed p. 4. Section 1.2 fixes even N and p=1/2. The target tests both assertions."
+        },
+        "dependencies": "Mathlib provides real polynomials, finite sums and products, polynomial derivative and evaluation, ordered sets, and filter convergence. The paper’s Proposition 6 supplies the literature correspondence. No external solved overshoot declaration is registered for this target.",
+        "domains": "N is an even positive integer with N≥4, encoded by a natural k. Node indices range from 0 through N, coefficients and critical points are real, and the limit is a real number.",
+        "evidence": {
+          "audit_sha256": "cf2f30ee2c6577847c589755c0ea6d0c7cc087d706336fb80e631b383b577657",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3aa6e3dcad9a063c269f9c8d58ed75052d1317aebbc6ff09f4c80dd1b04a2e72"
+        },
+        "nonvacuity": "The interpolant has F_N(0)=0 and F_N(1)=1, so its derivative is nonzero. With F_N(1)=F_N(2)=1 it has a positive root, and its finite real root set has a least positive member. The target then places genuine bound and convergence obligations on this sequence.",
+        "preparer": "site-publication-2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
+        "reviewer": "site-review-Ysk4vZl1b-7zHvBBjtRqH_vMYxPLA_t7rtDwsUmRGsU",
+        "source_sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4",
+        "target_digest": "f7387c403bcdd164c16991e3f7228f6f2b5d04e054deed19fa0b1724e42bc8ea"
+      },
       "source": {
         "authors": [
           "John Cullinan",
@@ -35,7 +59,7 @@
         "revision": "2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
         "sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7387c403bcdd164c16991e3f7228f6f2b5d04e054deed19fa0b1724e42bc8ea"
     }
   }
