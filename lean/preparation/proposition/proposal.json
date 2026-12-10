@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each even integer $N\\ge4$, define $F_N\\in\\mathbb{R}[x]$ by",
+      "id": "even-size-domain",
+      "lean_fragment": "let f : ℕ → ℝ[X] := fun k => cullinanYoungGibbsSignInterpolant (2 * (k + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\n\\frac{x-(j-N/2)}{i-j}.",
+      "id": "lagrange-basis",
+      "lean_fragment": "((Finset.range (N + 1)).erase i).prod fun j =>\n    C (1 / ((i : ℝ) - (j : ℝ))) * (X - C ((j : ℝ) - (N : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Proposition 6, it equals the Lagrange interpolant through the nodes $i-N/2$ for integers $0\\le i\\le N$. Use $\\operatorname{sgn}(t)=-1,0,1$ for $t<0$, $t=0$, and $t>0$, respectively.",
+      "id": "sign-interpolant",
+      "lean_fragment": "(Finset.range (N + 1)).sum fun i =>\n    C (if i < N / 2 then (-1 : ℝ) else if N / 2 < i then 1 else 0) *\n      cullinanYoungGibbsLagrangeBasis N i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\theta_N$ be the smallest strictly positive real zero of $F_N'$. Is the sequence of overshoot heights $F_N(\\theta_N)$ uniformly bounded above, and does it converge to a finite real limit as $N$ tends to infinity through even integers?",
+      "id": "least-positive-critical-point",
+      "lean_fragment": "∃ θ : ℕ → ℝ,\n    let a : ℕ → ℝ := fun k => (f k).eval (θ k)\n    (∀ k : ℕ, IsLeast {x : ℝ | 0 < x ∧ (f k).derivative.eval x = 0} (θ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interpolation conditions give $F_N(0)=0$ and $F_N(1)=F_N(2)=1$. By Rolle's theorem, $F_N'$ has a root in $(1,2)$. The derivative is a nonzero polynomial, so it has a least positive root. This root lies in the source interval $[-N/2,N/2]$. At the smaller even size $N=2$, the interpolant is $F_2(x)=x$ and has no critical point.",
+      "id": "critical-point-boundary",
+      "lean_fragment": "(∀ k : ℕ, IsLeast {x : ℝ | 0 < x ∧ (f k).derivative.eval x = 0} (θ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_N(\\theta_N)\\le B \\quad (N\\ge4,\\ 2\\mid N),",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "(∃ B : ℝ, ∀ k : ℕ, a k ≤ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{k\\to\\infty} F_{2(k+2)}(\\theta_{2(k+2)})=L.",
+      "id": "finite-limit",
+      "lean_fragment": "(∃ L : ℝ, Filter.Tendsto a Filter.atTop (nhds L))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
+  "reading": {
+    "en": {
+      "contribution": "Prove or disprove that the heights at the least strictly positive critical point of the centered interpolation polynomial have a common upper bound and converge to a finite real limit along all even sizes N≥4.",
+      "credit": "John Cullinan and Elisabeth Young, arXiv:2603.05408v1, §1.3 and §1.4, printed p. 4. Proposition 6 identifies the interpolant and Theorem 4 establishes the origin-slope limit; the numerical overshoot observations motivate this open question.",
+      "motivation": "Cullinan and Young report numerical heights suggesting a finite Gibbs overshoot for the centered Krawtchouk sign approximation. Establishing its limit would make the asymptotic overshoot a rigorously defined real constant.",
+      "statement": "For each even integer $N\\ge4$, define $F_N\\in\\mathbb{R}[x]$ by\n\n$$\nF_N(x)=\n\\sum_{i=0}^{N} \\operatorname{sgn}(i-N/2)\n\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\n\\frac{x-(j-N/2)}{i-j}.\n$$\n\nLet $\\theta_N$ be the smallest strictly positive real zero of $F_N'$. Is the sequence of overshoot heights $F_N(\\theta_N)$ uniformly bounded above, and does it converge to a finite real limit as $N$ tends to infinity through even integers? Equivalently, the target is the existence of $B,L\\in\\mathbb{R}$ such that\n\n$$\nF_N(\\theta_N)\\le B \\quad (N\\ge4,\\ 2\\mid N),\n\\qquad\n\\lim_{k\\to\\infty} F_{2(k+2)}(\\theta_{2(k+2)})=L.\n$$",
+      "title": "Boundedness and convergence of the Krawtchouk Gibbs overshoot at even sizes"
+    },
+    "zh": {
+      "contribution": "证明或否证中心化符号插值多项式在最小严格正临界点的取值序列，对全部至少为四的偶数规模存在共同上界，并沿该指标集收敛到有限实数。",
+      "credit": "原问题归于 John Cullinan 与 Elisabeth Young，arXiv:2603.05408v1 第 4 页第 1.3–1.4 节。命题 6 确定插值恒等式，定理 4 证明原点斜率极限；超调高度仅给出数值证据。",
+      "motivation": "Cullinan 与 Young 的数值实验提示中心化克拉夫丘克符号函数逼近具有有限的 Gibbs 超调极限。确立该极限将严格定义这个离散正交多项式族的超调常数。",
+      "statement": "对每个偶整数 $N\\ge4$，定义 $F_N\\in\\mathbb{R}[x]$ 如下。\n\n$$\nF_N(x)=\n\\sum_{i=0}^{N} \\operatorname{sgn}(i-N/2)\n\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\n\\frac{x-(j-N/2)}{i-j}.\n$$\n\n令 $\\theta_N$ 为 $F_N'$ 的最小正实零点。超调高度 $F_N(\\theta_N)$ 是否一致有上界，并且在 $N$ 沿偶整数趋于无穷时收敛到有限实数？等价地，问是否存在 $B,L\\in\\mathbb{R}$，使得\n\n$$\nF_N(\\theta_N)\\le B \\quad (N\\ge4,\\ 2\\mid N),\n\\qquad\n\\lim_{k\\to\\infty} F_{2(k+2)}(\\theta_{2(k+2)})=L.\n$$",
+      "title": "偶数规模下克拉夫丘克 Gibbs 超调的有界性与收敛性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061755-82E5-cullinan-young-krawtchouk-gibbs-even-order-convergence",
+  "review_scope": {
+    "boundary_cases": "At N=2 the interpolant is x and its derivative has no zero. At every admitted N≥4, Rolle’s theorem between nodes one and two guarantees an interior derivative zero and the least positive root lies in the centered interval.",
+    "correspondence": {
+      "conclusion": "The conjunction asserts existence of the selected critical-point sequence, a common real upper bound and a finite real limit of the heights. Each clause corresponds to the question or its supporting definition.",
+      "correspondence": "For each admitted even size the Lagrange denominator is nonzero, the sign branch agrees with the real sign and the interpolant equals the source F_N. The unique least positive root and corresponding value give the same sequence in the two formulations.",
+      "definitions": "Equation (5), Proposition 6 and the p. 6 Lagrange formula identify F_N with the real sign interpolant. The source defines θ_N as the smallest positive critical point. Lean defines the actual polynomial, least real derivative root and evaluation.",
+      "hypotheses": "The sole size restriction is even N≥4. The exact reindexing N=2*(k+2) covers that domain. Centered nodes and the sign convention are fixed in the polynomial definition.",
+      "reviewer": "site-review-Ysk4vZl1b-7zHvBBjtRqH_vMYxPLA_t7rtDwsUmRGsU",
+      "scope": "The review covers arXiv:2603.05408v1, §§1.2–1.4, equation (5), Proposition 6, the p. 6 interpolation formula and §5. The exact limit value and Remark 8 leading coefficient have distinct coordinates.",
+      "source_statement": "The assertion of overshoot boundedness and the discussion of a finite limit occur together in §§1.3–1.4, printed p. 4. Section 1.2 fixes even N and p=1/2. The target tests both assertions."
+    },
+    "dependencies": "Mathlib provides real polynomials, finite sums and products, polynomial derivative and evaluation, ordered sets, and filter convergence. The paper’s Proposition 6 supplies the literature correspondence. No external solved overshoot declaration is registered for this target.",
+    "domains": "N is an even positive integer with N≥4, encoded by a natural k. Node indices range from 0 through N, coefficients and critical points are real, and the limit is a real number.",
+    "nonvacuity": "The interpolant has F_N(0)=0 and F_N(1)=1, so its derivative is nonzero. With F_N(1)=F_N(2)=1 it has a positive root, and its finite real root set has a least positive member. The target then places genuine bound and convergence obligations on this sequence.",
+    "preparer": "site-publication-2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
+    "reviewer": "site-review-Ysk4vZl1b-7zHvBBjtRqH_vMYxPLA_t7rtDwsUmRGsU",
+    "source_sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4",
+    "target_digest": "f7387c403bcdd164c16991e3f7228f6f2b5d04e054deed19fa0b1724e42bc8ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Cullinan",
+      "Elisabeth Young"
+    ],
+    "locator": "§1.3, printed p. 4, paragraph after Figure 1 beginning “Computer calculations suggest that the overshoot remains bounded as well”, and §1.4, first paragraph, on the limit of $F_N(\\theta_N)$.",
+    "path": "README.md",
+    "prior_credit": "Cullinan and Young establish the interpolation identity in Proposition 6 and prove $F_N'(0)\\to\\log 4$ in Theorem 4. In §1.3 they report numerical overshoot heights at $N=10,50,100,200,400,500,600$, including $F_{600}(\\theta_{600})\\approx1.066277$, and leave the proposed boundedness without a proof. §1.4 discusses the limit without establishing its existence.",
+    "revision": "2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
+    "sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4"
+  },
+  "source_digest": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4",
+  "sources": {
+    "README.md": {
+      "sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nnoncomputable def cullinanYoungGibbsLagrangeBasis (N i : ℕ) : ℝ[X] :=\n  ((Finset.range (N + 1)).erase i).prod fun j =>\n    C (1 / ((i : ℝ) - (j : ℝ))) * (X - C ((j : ℝ) - (N : ℝ) / 2))\n\nnoncomputable def cullinanYoungGibbsSignInterpolant (N : ℕ) : ℝ[X] :=\n  (Finset.range (N + 1)).sum fun i =>\n    C (if i < N / 2 then (-1 : ℝ) else if N / 2 < i then 1 else 0) *\n      cullinanYoungGibbsLagrangeBasis N i\n\ndef wishpool_target_prop : Prop :=\n  let f : ℕ → ℝ[X] := fun k => cullinanYoungGibbsSignInterpolant (2 * (k + 2))\n  ∃ θ : ℕ → ℝ,\n    let a : ℕ → ℝ := fun k => (f k).eval (θ k)\n    (∀ k : ℕ, IsLeast {x : ℝ | 0 < x ∧ (f k).derivative.eval x = 0} (θ k)) ∧\n    (∃ B : ℝ, ∀ k : ℕ, a k ≤ B) ∧\n    (∃ L : ℝ, Filter.Tendsto a Filter.atTop (nhds L))\n",
+    "state": "preparing",
+    "target_digest": "f7387c403bcdd164c16991e3f7228f6f2b5d04e054deed19fa0b1724e42bc8ea"
+  },
+  "target_id": "proposition"
+}
