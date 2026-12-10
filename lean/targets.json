@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061755-82E5-cullinan-young-krawtchouk-gibbs-even-order-convergence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each even integer $N\\ge4$, define $F_N\\in\\mathbb{R}[x]$ by\n\n$$\nF_N(x)=\n\\sum_{i=0}^{N} \\operatorname{sgn}(i-N/2)\n\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\n\\frac{x-(j-N/2)}{i-j}.\n$$\n\nLet $\\theta_N$ be the smallest strictly positive real zero of $F_N'$. Is the sequence of overshoot heights $F_N(\\theta_N)$ uniformly bounded above, and does it converge to a finite real limit as $N$ tends to infinity through even integers? Equivalently, the target is the existence of $B,L\\in\\mathbb{R}$ such that\n\n$$\nF_N(\\theta_N)\\le B \\quad (N\\ge4,\\ 2\\mid N),\n\\qquad\n\\lim_{k\\to\\infty} F_{2(k+2)}(\\theta_{2(k+2)})=L.\n$$",
+          "title": "Boundedness and convergence of the Krawtchouk Gibbs overshoot at even sizes",
+          "value": "An affirmative answer would establish a finite Gibbs overshoot limit for the centered Krawtchouk sign approximation. The limit could then be studied as a constant of the discretely orthogonal family."
+        },
+        "zh": {
+          "statement": "对每个偶整数 $N\\ge4$，定义 $F_N\\in\\mathbb{R}[x]$ 如下。\n\n$$\nF_N(x)=\n\\sum_{i=0}^{N} \\operatorname{sgn}(i-N/2)\n\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\n\\frac{x-(j-N/2)}{i-j}.\n$$\n\n令 $\\theta_N$ 为 $F_N'$ 的最小正实零点。超调高度 $F_N(\\theta_N)$ 是否一致有上界，并且在 $N$ 沿偶整数趋于无穷时收敛到有限实数？等价地，问是否存在 $B,L\\in\\mathbb{R}$，使得\n\n$$\nF_N(\\theta_N)\\le B \\quad (N\\ge4,\\ 2\\mid N),\n\\qquad\n\\lim_{k\\to\\infty} F_{2(k+2)}(\\theta_{2(k+2)})=L.\n$$",
+          "title": "偶数规模下克拉夫丘克 Gibbs 超调的有界性与收敛性",
+          "value": "肯定的答案将确立中心化克拉夫丘克符号函数逼近的 Gibbs 超调极限，并使这个离散正交多项式族的超调常数有严格定义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Cullinan",
+          "Elisabeth Young"
+        ],
+        "locator": "§1.3, printed p. 4, paragraph after Figure 1 beginning “Computer calculations suggest that the overshoot remains bounded as well”, and §1.4, first paragraph, on the limit of $F_N(\\theta_N)$.",
+        "path": "README.md",
+        "prior_credit": "Cullinan and Young establish the interpolation identity in Proposition 6 and prove $F_N'(0)\\to\\log 4$ in Theorem 4. In §1.3 they report numerical overshoot heights at $N=10,50,100,200,400,500,600$, including $F_{600}(\\theta_{600})\\approx1.066277$, and leave the proposed boundedness without a proof. §1.4 discusses the limit without establishing its existence.",
+        "revision": "2ea71d4642de8ebf02375e390bfcdaefd3fa889a",
+        "sha256": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4"
+      },
+      "state": "preparing",
+      "target_digest": "f7387c403bcdd164c16991e3f7228f6f2b5d04e054deed19fa0b1724e42bc8ea"
+    }
+  }
 }
