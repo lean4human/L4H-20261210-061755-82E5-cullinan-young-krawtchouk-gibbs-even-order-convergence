@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index k=0 gives N=4. The size N=2 produces the identity polynomial with no positive derivative zero.",
+      "clause": "even-size-domain",
+      "conclusion": "The same sequence f is used for every critical point, every height and the limit, fixing the original even-size family.",
+      "definitions": "The codomain ℝ[X] records a real polynomial for each size. The centered argument j−N/2 is computed in ℝ.",
+      "dependencies": "Uses the natural-number parameter and real polynomial type from Mathlib. Proposition 6 identifies the source polynomial.",
+      "hypotheses": "Section 1.2 specializes to even N and p=1/2. The restriction N≥4 is required by the critical-point definition.",
+      "nonvacuity": "There are infinitely many admitted even sizes, and the node values at zero, one and two guarantee the required critical point at each size.",
+      "quantifiers": "The index k runs through every natural number. Sending k to 2*(k+2) bijectively enumerates the even integers N≥4.",
+      "scope_and_credit": "Source §§1.2–1.3 and Proposition 6 by John Cullinan and Elisabeth Young. The enumeration records exactly the meaningful even sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes j=0 and j=N whenever they differ from i, so the endpoint interpolation factors are present.",
+      "clause": "lagrange-basis",
+      "conclusion": "The basis evaluates to one at its own centered node and zero at the other nodes, as required by Lagrange interpolation.",
+      "definitions": "The constant polynomial C of the reciprocal denominator multiplies X minus the real centered node. Evaluating gives the displayed fraction.",
+      "dependencies": "Mathlib Polynomial.C, X and Finset.product encode the numerator and reciprocal factor. Source p. 6 defines the same basis.",
+      "hypotheses": "Distinct indices in the erased range have distinct real casts and hence nonzero i−j. The use of even N makes the centered lattice integral.",
+      "nonvacuity": "The basis uses finite products of actual real polynomials and is defined for every used index, with no division by zero in any used factor.",
+      "quantifiers": "For each outer index i between zero and N, the product ranges over all indices j between zero and N with j distinct from i.",
+      "scope_and_credit": "Source §2 before Proposition 7, printed p. 6. The direct definition and equation (5) fix the sign and node orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center coefficient is zero, negative nodes have coefficient −1, and positive nodes including the right endpoint have coefficient +1.",
+      "clause": "sign-interpolant",
+      "conclusion": "Summing signed bases gives the unique interpolant of degree at most N at the N+1 distinct nodes. Proposition 6 gives F_N=I_N.",
+      "definitions": "The two strict natural-number comparisons and the remaining equality case encode the real sign of i−N/2 for even N.",
+      "dependencies": "Source equation (5), Proposition 6 and the Lagrange definition on p. 6 suffice to identify the Fourier polynomial with the Lean sum.",
+      "hypotheses": "Because N=2*(k+2), natural division N / 2 is exact. The real shift in the basis therefore agrees with the sign branch threshold.",
+      "nonvacuity": "Interpolation gives F_N(0)=0 and F_N(1)=1, proving nonconstancy for all admitted sizes.",
+      "quantifiers": "Every i in the inclusive finite node range contributes a summand, for every size enumerated by k.",
+      "scope_and_credit": "Credit for the identification goes to Cullinan and Young. Proposition 7’s proof opening reverses the sign argument typographically, while its statement and the direct definition use the orientation encoded here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivative root supplied in (1,2) ensures the least positive root is less than 2, hence within [−N/2,N/2] even at N=4.",
+      "clause": "least-positive-critical-point",
+      "conclusion": "The height a k is exactly the evaluation of the same polynomial f k at that uniquely selected root, agreeing with F_N(θ_N).",
+      "definitions": "IsLeast includes membership in the set and comparison with all of its members, fixing the strictly positive real critical point uniquely.",
+      "dependencies": "Uses Mathlib real order, polynomial derivative and evaluation. Source §1.3 p. 4 explicitly defines θ_N as the smallest positive critical point.",
+      "hypotheses": "The defining root set uses positivity and zero derivative. The interpolation conditions and Rolle’s theorem supply root existence.",
+      "nonvacuity": "The polynomial has different values at zero and one, so its derivative is nonzero and has finitely many roots. A positive root exists, making IsLeast satisfiable.",
+      "quantifiers": "There exists one real-valued function θ, and for every natural k its value must be the least element of the complete positive real derivative-zero set.",
+      "scope_and_credit": "The source uses the smallest positive critical point and tabulates its value. The exact critical-point selection is retained in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=2 the values through the three nodes uniquely interpolate x, whose derivative is one. The first admitted size N=4 includes all three necessary nodes.",
+      "clause": "critical-point-boundary",
+      "conclusion": "Rolle gives a positive derivative zero between one and two. The nonempty finite set of positive zeros has a least member.",
+      "definitions": "The centered polynomial is continuous and differentiable over the real line. Its derivative is nonzero because the interpolant is nonconstant.",
+      "dependencies": "Depends on the interpolation formula from source §2 and ordinary polynomial differentiability, Rolle’s theorem and finite root sets.",
+      "hypotheses": "The nodes 0, 1 and 2 all occur for N≥4 and carry the sign values 0, 1 and 1, from the interpolation identity.",
+      "nonvacuity": "This establishes critical-point existence independently of the asymptotic assertion. The existential choice θ does not assume boundedness or convergence.",
+      "quantifiers": "The supporting existence argument applies to every k and hence every even size N≥4. The universal IsLeast clause explicitly demands it.",
+      "scope_and_credit": "The boundary argument in the frozen assumptions makes the source critical-point definition meaningful at each indexed size. It adds no open condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes the first size N=4 and arbitrarily large even sizes. No cutoff or asymptotic-only bound occurs.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The inequality direction is a k ≤ B, exactly the displayed uniform upper bound. The same target also requires a finite real limit.",
+      "definitions": "The quantity a k is the overshoot height F_N evaluated at the unique least positive critical point, with N=2*(k+2).",
+      "dependencies": "Uses the order on ℝ and the common sequence a. The source §1.3 states that bounded overshoot is suggested by calculations but lacks rigorous proof.",
+      "hypotheses": "All admitted sizes are even and at least four, and the height is defined by the preceding least-root clause.",
+      "nonvacuity": "Every height is a finite real evaluation, and convergence to a finite real number would also imply boundedness of the complete sequence.",
+      "quantifiers": "A single real B must bound a k above for every natural k, with the existential bound outside the universal index quantifier.",
+      "scope_and_credit": "The open boundedness assertion is credited to Cullinan and Young, p. 4. The seven numerical samples support the question only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting at k=0 removes the degenerate N=2 case. The linear enumeration tends to infinity and includes every even N≥4.",
+      "clause": "finite-limit",
+      "conclusion": "The Tendsto assertion is the stated ordinary real limit, with both polynomial and critical point indexed by the same 2*(k+2).",
+      "definitions": "Filter.atTop is the natural-index tail filter and nhds L is the neighborhood filter of the real limit.",
+      "dependencies": "Uses Mathlib Filter.Tendsto and real topology. Section 1.4 p. 4 discusses the limit, and §5 p. 14 discusses obtaining its exact value.",
+      "hypotheses": "The sequence a is fixed by the centered interpolant and least positive roots for exactly the admitted even sizes.",
+      "nonvacuity": "All values are defined and the index set is infinite. The finite real limit is an actual existence obligation of the target.",
+      "quantifiers": "There exists a finite real L such that the sequence indexed by all natural k converges as k tends to infinity.",
+      "scope_and_credit": "The manuscript establishes no overshoot limit. Theorem 4 and §4 establish the different origin-slope limit. Determining the exact overshoot constant is the separately recorded later subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3aa6e3dcad9a063c269f9c8d58ed75052d1317aebbc6ff09f4c80dd1b04a2e72",
+  "repository": "lean4human/L4H-20261210-061755-82E5-cullinan-young-krawtchouk-gibbs-even-order-convergence",
+  "reviewer_operation": "site-review-Ysk4vZl1b-7zHvBBjtRqH_vMYxPLA_t7rtDwsUmRGsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv:2603.05408v1, §§1.2–1.4, equation (5), Proposition 6 and the full Lagrange definition on p. 6, plus §5 and both appendices. The manuscript retains the exact even-size family, sign orientation, node range, least strictly positive critical point, uniform upper bound and finite-limit existence in both languages. The boundary size N=2 is excluded for the stated mathematical reason. Theorem 4 and Theorem 16 concern the slope at zero, and the registered Remark 8 result involves a leading coefficient. Determination of the exact limit constant is a separately indexed question from §1.4 and §5. The upper-bound and convergence clauses together represent the stated overshoot question, including the existence of the selected critical points.",
+  "source_digest": "248ce86dc29a7d8384962a391f2894f44599e39bb48f2a235850a4e5d67935f4",
+  "target_id": "proposition"
+}
